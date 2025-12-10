@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nuôi Tiếng - Trang ủng hộ vui vẻ</title>
+  <meta name="title" content="Nuôi Tiếng – Trang Ủng Hộ Vui Vẻ & Dễ Thương" />
+	<meta name="description" content="Trang nhỏ xinh để bạn tiếp sức cho Tiếng vượt deadline, sống sót qua bug và uống đủ cà phê để tiếp tục viết tool, học tiếng Anh và làm project cho đời." />
+	<meta name="keywords" content="nuoi tieng, ung ho tieng, donate dev, web dev, ung ho ca phe, nuoi dev, vinh tieng, trang ung ho" />
+	<meta name="author" content="Vinh Tiếng" />
+	<meta name="robots" content="index, follow" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at top, #3b82f6, #0f172a);
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --accent: #facc15;
+      --accent-soft: rgba(250, 204, 21, 0.15);
+      --text-main: #f9fafb;
+      --text-sub: #9ca3af;
+      --border-soft: rgba(148, 163, 184, 0.35);
+      --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.8);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      font-family: "Poppins", sans-serif;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .wrapper { width: 100%; max-width: 960px; }
+
+    .card {
+      background: var(--card-bg);
+      padding: 28px 24px;
+      border-radius: 32px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      backdrop-filter: blur(18px);
+    }
+
+    @media (max-width: 768px) {
+      .card { grid-template-columns: 1fr; padding: 20px; border-radius: 24px; }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(15,23,42,0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+    .badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34,197,94,0.25);
+    }
+
+    .title {
+      font-size: clamp(26px, 3vw, 32px);
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .highlight {
+      background: linear-gradient(120deg, #facc15, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-sub);
+      max-width: 420px;
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .profile { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .profile-avatar {
+      width: 40px; height: 40px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f97316, #3b82f6);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    .profile-text-main { font-size: 14px; font-weight: 500; }
+    .profile-text-sub { font-size: 12px; color: var(--text-sub); }
+
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(55,65,81,0.9);
+      color: #e5e7eb;
+    }
+
+    .list { list-style: none; display: grid; gap: 10px; margin: 20px 0; }
+    .list li { display: flex; align-items: start; gap: 10px; font-size: 14px; color: var(--text-sub); }
+    .list-bullet {
+      width: 18px; height: 18px;
+      border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; justify-content: center; align-items: center;
+      font-size: 12px;
+    }
+
+    .note {
+      color: #6b7280;
+      font-size: 12px;
+      display: flex; align-items: center; gap: 8px;
+      line-height: 1.5;
+    }
+    .note-dot { width: 4px; height: 4px; border-radius: 999px; background: #6b7280; }
+
+    .qr-card {
+      border-radius: 24px;
+      border: 1px solid rgba(148,163,184,0.6);
+      padding: 18px;
+      background: radial-gradient(circle at top left, rgba(250,204,21,0.18), transparent),
+                  radial-gradient(circle at bottom right, rgba(59,130,246,0.2), transparent),
+                  rgba(15,23,42,0.96);
+    }
+
+    .qr-bank {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .bank-left { display: flex; gap: 10px; align-items: center; }
+    .bank-icon {
+      width: 32px; height: 32px; border-radius: 12px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.7);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bank-name { font-size: 13px; font-weight: 600; }
+    .bank-owner { font-size: 12px; color: var(--text-sub); }
+    .bank-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.7);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .qr-image-wrap {
+      border: 1px dashed rgba(148,163,184,0.7);
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(15,23,42,0.95);
+      display: flex; justify-content: center;
+      margin-bottom: 10px;
+    }
+    .qr-image {
+      max-width: 220px; width: 100%;
+      border-radius: 12px;
+    }
+
+    .qr-desc {
+      font-size: 12px;
+      text-align: center;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #6b7280;
+    }
+    .footer-heart { color: #f97316; }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <main class="card">
+
+      <!-- LEFT -->
+      <section>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Nuôi Tiếng • Ủng hộ vui vẻ
+        </div>
+
+        <h1 class="title">
+          Nuôi <span class="highlight">Tiếng</span> – nuôi một tương lai bớt… buồn ngủ 😆
+        </h1>
+
+        <p class="subtitle">
+          Trang nhỏ xinh để bạn tiếp sức cho Tiếng vượt deadline, sống sót qua bug
+          và uống đủ cà phê để tiếp tục viết tool, học tiếng Anh và làm project cho đời.
+        </p>
+
+        <div class="profile">
+          <div class="profile-avatar">T</div>
+          <div>
+            <div class="profile-text-main">Tiếng (Vinh Tiếng)</div>
+            <div class="profile-text-sub">Web Developer • Thích tạo tool linh tinh</div>
+            <div class="pill-row">
+              <span class="pill">Nuxt / React</span>
+              <span class="pill">Side Projects</span>
+              <span class="pill">Học tiếng Anh</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="list">
+          <li><span class="list-bullet">1</span>🧡 Mở app ngân hàng và quét mã QR.</li>
+          <li><span class="list-bullet">2</span>☕ Tùy tâm: 10k, 20k, 50k — ly cà phê nào cũng quý.</li>
+          <li><span class="list-bullet">3</span>📚 Tiền dùng để mua sách, học hành và nuôi project.</li>
+        </ul>
+
+        <div class="note">
+          <div class="note-dot"></div>
+          <span>Nuôi em thì sợ bị ăn chặn, còn nuôi Tiếng thì không ai ăn chặn được… vì Tiếng tự ăn hết rồi 😭😂</span>
+        </div>
+      </section>
+
+      <!-- RIGHT -->
+      <section class="qr-card">
+        <div class="qr-bank">
+          <div class="bank-left">
+            <div class="bank-icon">₫</div>
+            <div>
+              <div class="bank-name">Vietcombank</div>
+              <div class="bank-owner">Chủ tài khoản: Nguyễn Vinh Tiếng</div>
+            </div>
+          </div>
+          <div class="bank-tag">Quét QR</div>
+        </div>
+
+        <div class="qr-image-wrap">
+          <img src="data:image/png;base64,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" class="qr-image" alt="QR ngân hàng" />
+        </div>
+
+        <p class="qr-desc">
+          Mở app ngân hàng → Quét mã QR → Tùy tâm → Xong!  
+          Bạn vừa nuôi một dev vượt khó ✨
+        </p>
+
+        <div class="footer">
+          Làm vì <span class="footer-heart">❤</span> & vì động lực sống.
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
